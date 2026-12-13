@@ -1,40 +1,108 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>보안 기초 학습 퀴즈</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="정보보안을 처음 배우는 대학생을 위한 기초 퀴즈와 오답 복습 서비스">
+  <title>보안 한 걸음 | 정보보안 기초 퀴즈</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <header><h1>보안 기초 학습 퀴즈</h1><p>정보보안 기초 개념을 퀴즈로 복습하는 웹페이지</p></header>
-  <main>
-    <section class="panel" aria-labelledby="intro-title">
-      <h2 id="intro-title">서비스 소개</h2>
-      <p>정보보안을 처음 배우는 대학생을 위한 간단한 학습 서비스입니다. 문제를 풀고, 틀린 문제는 오답 노트에서 다시 확인할 수 있습니다.</p>
-      <p id="progress" class="muted" aria-live="polite"></p>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" id="logo-link">보안 한 걸음</a>
+      <nav aria-label="주요 메뉴">
+        <button type="button" class="nav-button" data-go="home">홈</button>
+        <button type="button" class="nav-button" data-go="review">오답 노트 <span id="nav-count">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home" class="screen" aria-labelledby="home-title">
+      <div class="panel intro">
+        <p class="eyebrow">대학생을 위한 기초 정보보안 공부</p>
+        <h1 id="home-title">보안 개념, 퀴즈로 한 번 더 확인해 보세요.</h1>
+        <p>계정 보안, 네트워크, 웹 보안을 짧은 문제로 연습하고 틀린 문제는 오답 노트에서 다시 볼 수 있습니다.</p>
+        <div class="actions">
+          <button type="button" class="primary" id="start-btn">기초 퀴즈 시작하기</button>
+          <button type="button" class="secondary" data-go="review">저장한 오답 보기</button>
+        </div>
+        <p class="hint">총 5문제 · 문제별 해설 제공 · 회원가입 필요 없음</p>
+      </div>
+      <div class="panel">
+        <h2>이렇게 이용해요</h2>
+        <ol class="steps"><li>문제를 읽고 답을 선택합니다.</li><li>정답과 해설을 확인합니다.</li><li>결과를 보고 오답을 복습하거나 다시 풀 수 있습니다.</li></ol>
+        <p id="home-saved" class="notice subtle" aria-live="polite"></p>
+      </div>
     </section>
-    <section class="panel" aria-labelledby="quiz-title">
-      <h2 id="quiz-title">기초 보안 퀴즈</h2>
-      <p id="question-category" class="tag"></p>
-      <h3 id="question-title"></h3>
-      <form id="quiz-form">
-        <fieldset><legend>정답을 하나 선택하세요.</legend><div id="choices"></div></fieldset>
-        <p id="quiz-message" class="message" role="status" aria-live="polite"></p>
-        <div class="actions"><button type="submit" id="submit-answer">정답 확인</button><button type="button" id="next-question" class="secondary" hidden>다음 문제</button><button type="button" id="restart-quiz" class="secondary">퀴즈 처음부터</button></div>
-      </form>
+
+    <section id="quiz" class="screen" hidden aria-labelledby="quiz-heading">
+      <div class="panel">
+        <div class="section-top"><p class="eyebrow" id="quiz-mode">기초 보안 퀴즈</p><button type="button" class="text-button" id="leave-quiz">퀴즈 나가기</button></div>
+        <h1 id="quiz-heading">문제 풀기</h1>
+        <p class="hint" id="progress-label" aria-live="polite"></p>
+        <div class="progress-track" role="progressbar" aria-label="퀴즈 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track"><div id="progress-fill"></div></div>
+        <p class="tag" id="question-category"></p>
+        <h2 id="question-text"></h2>
+        <form id="answer-form" novalidate>
+          <fieldset id="answer-options"><legend>답을 하나 선택하세요.</legend><div id="choice-list"></div></fieldset>
+          <p id="answer-feedback" class="feedback" aria-live="polite" role="status"></p>
+          <div class="actions">
+            <button type="submit" class="primary" id="check-btn">정답 확인하기</button>
+            <button type="button" class="primary" id="next-btn" hidden>다음 문제</button>
+            <button type="button" class="secondary" id="previous-btn">이전 문제</button>
+          </div>
+        </form>
+      </div>
     </section>
-    <section class="panel" aria-labelledby="review-title">
-      <h2 id="review-title">오답 노트 <span class="new-label">중간고사 추가 기능</span></h2>
-      <p>틀린 문제는 자동으로 오답 노트에 저장됩니다. 분야별로 확인하고, 복습한 문제는 완료 처리할 수 있습니다.</p>
-      <label for="category-filter">분야 선택</label>
-      <select id="category-filter"><option value="all">전체 분야</option><option value="계정 보안">계정 보안</option><option value="네트워크">네트워크</option><option value="웹 보안">웹 보안</option></select>
-      <p id="review-status" class="muted" aria-live="polite"></p>
-      <ul id="review-list"></ul>
-      <div class="actions"><button type="button" id="clear-reviews" class="danger">오답 노트 전체 삭제</button><button type="button" id="undo-clear" class="secondary" hidden>삭제 취소</button></div>
+
+    <section id="result" class="screen" hidden aria-labelledby="result-heading">
+      <div class="panel">
+        <p class="eyebrow">퀴즈 완료</p>
+        <h1 id="result-heading">학습 결과</h1>
+        <p id="result-score" class="big-score" aria-live="polite"></p>
+        <p id="result-summary"></p>
+        <h2>문제별 결과</h2>
+        <ul id="result-list" class="result-list"></ul>
+        <div class="actions">
+          <button type="button" class="primary" id="result-review-btn">오답 노트에서 복습하기</button>
+          <button type="button" class="secondary" id="result-retry-btn">전체 퀴즈 다시 풀기</button>
+          <button type="button" class="secondary" data-go="home">홈으로 돌아가기</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="review" class="screen" hidden aria-labelledby="review-heading">
+      <div class="panel">
+        <p class="eyebrow">내가 틀린 문제 모아 보기</p>
+        <h1 id="review-heading">오답 노트</h1>
+        <p>틀린 문제는 자동 저장됩니다. 해설을 읽고 복습 완료하거나, 저장한 문제만 다시 풀 수 있습니다.</p>
+        <label for="category-filter">분야별 보기</label>
+        <select id="category-filter">
+          <option value="all">전체 분야</option>
+          <option value="계정 보안">계정 보안</option>
+          <option value="네트워크">네트워크</option>
+          <option value="웹 보안">웹 보안</option>
+        </select>
+        <p id="review-feedback" class="notice subtle" aria-live="polite"></p>
+        <ul id="review-list" class="review-list"></ul>
+        <div class="actions">
+          <button type="button" class="primary" id="retry-wrong-btn">남은 오답 다시 풀기</button>
+          <button type="button" class="secondary" id="review-home-btn">홈으로 돌아가기</button>
+          <button type="button" class="danger" id="clear-btn">오답 전체 삭제</button>
+          <button type="button" class="secondary" id="undo-btn" hidden>삭제 취소</button>
+        </div>
+      </div>
     </section>
   </main>
-  <footer>웹프로그래밍 중간고사 프로토타입 · 학습용 예시</footer>
+
+  <dialog id="exit-dialog" aria-labelledby="exit-title">
+    <h2 id="exit-title">퀴즈를 나가시겠어요?</h2>
+    <p>진행 중인 답과 점수가 초기화됩니다. 오답 노트에 이미 저장된 문제는 유지됩니다.</p>
+    <div class="actions"><button type="button" class="secondary" id="cancel-exit">계속 풀기</button><button type="button" class="danger" id="confirm-exit">나가기</button></div>
+  </dialog>
+  <footer>보안 한 걸음 · 웹페이지 최종 프로토타입 (학습용)</footer>
 </body>
 </html>
