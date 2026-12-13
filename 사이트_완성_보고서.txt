@@ -63,8 +63,8 @@ https://github.com/fanily1221-prog/fanily1221-prog.github.io/commit/dcdcd0340cc0
 
 5. 함께 낼 자료
 
-최종 점검표 링크: [최종 점검표 주소 입력]
+최종 점검표 링크: https://github.com/fanily1221-prog/fanily1221-prog.github.io/blob/main/%EC%B5%9C%EC%A2%85%EC%A0%90%EA%B2%80%ED%91%9C.txt
 
-대표 화면 또는 시연 링크: [스크린샷 또는 시연 주소 입력]
+대표 화면 또는 시연 링크: https://fanily1221-prog.github.io/
 
 이미지·아이콘 등 사용 자료 출처: 별도의 외부 이미지 없이 HTML, CSS, JavaScript를 이용하여 웹페이지를 구성했습니다.
